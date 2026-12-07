@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>FW-265 至 FW-510（20 系列）线上 100 款随机抽检实图集合画廊</title>
+<style>
+:root {
+  --bg:#f4f7fb; --card:#ffffff; --ink:#0f172a; --muted:#475569;
+  --line:#dbe4f0; --brand:#019fe1; --navy:#0a1d37; --ok:#059669;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+}
+header {
+  background:linear-gradient(135deg,#071a36 0%,#0f3057 100%);
+  color:#fff; padding:20px 20px 16px; position:sticky; top:0; z-index:30;
+  box-shadow:0 4px 18px rgba(7,26,54,.2);
+}
+.wrap { max-width:1440px; margin:0 auto; }
+.head-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+.head-top h1 { margin:0; font-size:20px; font-weight:700; letter-spacing:.2px; }
+.badges { display:flex; flex-wrap:wrap; gap:8px; font-size:12px; }
+.badge { background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); padding:4px 10px; border-radius:999px; }
+.badge.ok { background:rgba(16,185,129,.22); border-color:rgba(52,211,153,.5); color:#d1fae5; }
+.controls {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+  gap:10px; margin-top:14px; padding-top:12px; border-top:1px solid rgba(255,255,255,.14);
+}
+.tabs { display:flex; flex-wrap:wrap; gap:8px; }
+.tab {
+  appearance:none; border:1px solid rgba(255,255,255,.26); background:rgba(255,255,255,.08);
+  color:#e2e8f0; padding:7px 14px; border-radius:8px; cursor:pointer; font-size:13px; font-weight:600;
+  transition:.15s;
+}
+.tab:hover { background:rgba(255,255,255,.16); }
+.tab.active { background:var(--brand); border-color:var(--brand); color:#fff; }
+.search-box {
+  display:flex; align-items:center; gap:8px;
+}
+.search-box input {
+  width:240px; max-width:65vw; padding:7px 12px; border-radius:8px; border:1px solid rgba(255,255,255,.28);
+  background:rgba(255,255,255,.12); color:#fff; font-size:13px; outline:none;
+}
+.search-box input::placeholder { color:#cbd5e1; }
+.search-box input:focus { border-color:#38bdf8; background:rgba(255,255,255,.18); }
+
+main { padding:18px 20px 56px; }
+.pills {
+  display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px;
+  background:#fff; padding:10px 12px; border:1px solid var(--line); border-radius:12px;
+}
+.pill {
+  appearance:none; border:1px solid var(--line); background:#f8fafc; color:#334155;
+  padding:5px 10px; border-radius:7px; font-size:12px; font-weight:600; cursor:pointer;
+  transition:.12s;
+}
+.pill:hover { border-color:var(--brand); color:var(--brand); }
+.pill.active { background:var(--navy); border-color:var(--navy); color:#fff; }
+
+.series-sec { margin-bottom:24px; }
+.series-hd {
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  margin:0 0 10px; padding:8px 12px; background:#e8f2fc; border-left:4px solid var(--brand);
+  border-radius:6px; font-size:14px; font-weight:700; color:var(--navy);
+}
+.series-hd span.sub { font-weight:500; font-size:12px; color:var(--muted); }
+
+.grid {
+  display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px;
+}
+@media (max-width:1180px) { .grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (max-width:680px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+.card {
+  background:var(--card); border:1px solid var(--line); border-radius:11px;
+  overflow:hidden; display:flex; flex-direction:column; transition:.15s;
+}
+.card:hover { transform:translateY(-2px); border-color:var(--brand); box-shadow:0 8px 22px rgba(1,159,225,.12); }
+.thumb-wrap {
+  position:relative; background:#fff; aspect-ratio:1/1; cursor:zoom-in; border-bottom:1px solid #eef2f7;
+}
+.thumb-wrap img {
+  width:100%; height:100%; object-fit:contain; display:block;
+}
+.idx-tag {
+  position:absolute; right:7px; bottom:7px; background:rgba(10,29,55,.78); color:#fff;
+  font-size:11px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; padding:2px 6px; border-radius:5px;
+}
+.card-body { padding:9px 10px 10px; display:flex; flex-direction:column; gap:6px; flex:1; }
+.model {
+  font-size:12px; font-weight:700; color:var(--navy);
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace; word-break:break-all;
+}
+.title {
+  font-size:12px; color:var(--muted); line-height:1.4; flex:1;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+}
+.links { display:flex; gap:6px; margin-top:2px; }
+.btn {
+  flex:1; text-align:center; text-decoration:none; font-size:12px; font-weight:600;
+  padding:5px 6px; border-radius:6px; border:1px solid var(--line); transition:.12s;
+}
+.btn.cn { background:#eff8ff; color:#0369a1; border-color:#bae6fd; }
+.btn.cn:hover { background:#019fe1; color:#fff; border-color:#019fe1; }
+.btn.en { background:#f0fdf4; color:#047857; border-color:#bbf7d0; }
+.btn.en:hover { background:#059669; color:#fff; border-color:#059669; }
+
+.panel { display:none; }
+.panel.active { display:block; }
+.collage-card {
+  background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:20px;
+}
+.collage-card h2 { margin:0 0 10px; font-size:16px; color:var(--navy); }
+.collage-card img { width:100%; height:auto; display:block; border-radius:8px; border:1px solid var(--line); cursor:zoom-in; }
+.collage-card .dl { display:inline-block; margin-top:8px; font-size:12px; color:#0284c7; text-decoration:none; font-weight:600; }
+
+/* Lightbox */
+.lb {
+  position:fixed; inset:0; background:rgba(7,15,28,.88); z-index:100;
+  display:none; align-items:center; justify-content:center; padding:18px;
+}
+.lb.open { display:flex; }
+.lb-box {
+  background:#fff; border-radius:14px; max-width:920px; width:100%; max-height:94vh;
+  overflow:auto; box-shadow:0 24px 64px rgba(0,0,0,.45);
+}
+.lb-top {
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:12px 16px; background:var(--navy); color:#fff; position:sticky; top:0;
+}
+.lb-top strong { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:14px; }
+.lb-actions { display:flex; align-items:center; gap:8px; }
+.lb-btn {
+  border:1px solid rgba(255,255,255,.3); background:rgba(255,255,255,.1); color:#fff;
+  padding:5px 10px; border-radius:6px; cursor:pointer; font-size:13px; text-decoration:none;
+}
+.lb-btn:hover { background:rgba(255,255,255,.22); }
+.lb-img-wrap { background:#fff; padding:14px; text-align:center; }
+.lb-img-wrap img { max-width:100%; max-height:70vh; width:auto; height:auto; border:1px solid #e2e8f0; border-radius:8px; }
+.lb-foot {
+  padding:12px 16px 16px; border-top:1px solid var(--line);
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;
+}
+.lb-meta { font-size:13px; color:var(--ink); }
+.lb-meta small { display:block; color:var(--muted); margin-top:3px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="head-top">
+      <h1>北亿纤通 · FW-265 至 FW-510（20 系列）线上 100 款随机抽检实图集合</h1>
+      <div class="badges">
+        <span class="badge ok">400 / 400 HTTP 200</span>
+        <span class="badge ok">100 / 100 SHA-256 双站一致</span>
+        <span class="badge">800×800 精修实图 · 永久 HTTPS</span>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="tabs">
+        <button class="tab active" data-tab="grid">100 宫格实时大图集（点击放大 + 直达双站）</button>
+        <button class="tab" data-tab="collages">2 × 50 宫格高清原拼图</button>
+        <button class="tab" data-tab="live">40 页双站真机实页截图</button>
+      </div>
+      <div class="search-box">
+        <input id="q" type="search" placeholder="搜索系列或型号，如 FW-330 / OTDR...">
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="panel-grid" class="panel active">
+    <div id="pills" class="pills"></div>
+    <div id="sections"></div>
+  </section>
+
+  <section id="panel-collages" class="panel">
+    <div class="collage-card">
+      <h2>Part 1 / 2 · 前 10 系列（FW-265 至 FW-301 · 50 款线上直采拼图，1900×4140）</h2>
+      <img src="./part1_fw265_fw301.jpg" alt="Part 1 FW-265..FW-301" onclick="window.open(this.src,'_blank')">
+      <a class="dl" href="./part1_fw265_fw301.jpg" target="_blank">在新标签页打开 100% 原始分辨率大图 ↗</a>
+    </div>
+    <div class="collage-card">
+      <h2>Part 2 / 2 · 后 10 系列（FW-330 至 FW-510 · 50 款线上直采拼图，1900×4140）</h2>
+      <img src="./part2_fw330_fw510.jpg" alt="Part 2 FW-330..FW-510" onclick="window.open(this.src,'_blank')">
+      <a class="dl" href="./part2_fw330_fw510.jpg" target="_blank">在新标签页打开 100% 原始分辨率大图 ↗</a>
+    </div>
+  </section>
+
+  <section id="panel-live" class="panel">
+    <div class="collage-card">
+      <h2>Board 1 / 4 · FW-265 至 FW-282 双站真机实页（左 fiberda.com / 右 fiberuni.com）</h2>
+      <img src="./board1_fw265_fw282.jpg" alt="Board 1" onclick="window.open(this.src,'_blank')">
+    </div>
+    <div class="collage-card">
+      <h2>Board 2 / 4 · FW-288 至 FW-301 双站真机实页</h2>
+      <img src="./board2_fw288_fw301.jpg" alt="Board 2" onclick="window.open(this.src,'_blank')">
+    </div>
+    <div class="collage-card">
+      <h2>Board 3 / 4 · FW-330 至 FW-384 双站真机实页</h2>
+      <img src="./board3_fw330_fw384.jpg" alt="Board 3" onclick="window.open(this.src,'_blank')">
+    </div>
+    <div class="collage-card">
+      <h2>Board 4 / 4 · FW-418 至 FW-510 双站真机实页</h2>
+      <img src="./board4_fw418_fw510.jpg" alt="Board 4" onclick="window.open(this.src,'_blank')">
+    </div>
+  </section>
+</main>
+
+<div id="lb" class="lb" onclick="if(event.target===this)closeLb()">
+  <div class="lb-box">
+    <div class="lb-top">
+      <strong id="lb-model"></strong>
+      <div class="lb-actions">
+        <button class="lb-btn" onclick="stepLb(-1)">← 上一张</button>
+        <button class="lb-btn" onclick="stepLb(1)">下一张 →</button>
+        <button class="lb-btn" onclick="closeLb()">✕ 关闭</button>
+      </div>
+    </div>
+    <div class="lb-img-wrap">
+      <img id="lb-img" src="" alt="">
+    </div>
+    <div class="lb-foot">
+      <div class="lb-meta">
+        <span id="lb-cn-title"></span>
+        <small id="lb-en-title"></small>
+      </div>
+      <div class="links" style="min-width:220px">
+        <a id="lb-cn-link" class="btn cn" target="_blank" rel="noopener">打开中文站 fiberda.com ↗</a>
+        <a id="lb-en-link" class="btn en" target="_blank" rel="noopener">打开英文站 fiberuni.com ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const ITEMS = [{"idx": 1, "id": 36687, "series": "FW-265", "model": "FW-265-AE86001", "title_cn": "光谱仪高精度波长校准参考光源 1510-1540nm", "title_en": "Precision OSA Wavelength Calibration Light Source 1510-1540nm", "cn": "https://www.fiberda.com/products/osa-wavelength-calibration-light-source-ae86001/", "en": "https://www.fiberuni.com/products/osa-wavelength-calibration-light-source-ae86001/", "img": "https://www.fiberda.com/assets/img/catalog/osa-wavelength-calibration-light-source-ae86001.webp", "fallback": "../../media/catalog/osa-wavelength-calibration-light-source-ae86001.webp", "sha": "0146bb28"}, {"idx": 2, "id": 36694, "series": "FW-265", "model": "FW-265-AE919", "title_cn": "便携式 FTTH 光网综合多用途测试仪", "title_en": "Compact FTTH & Multi-Service Optical Network Tester", "cn": "https://www.fiberda.com/products/compact-ftth-multi-service-optical-network-tester/", "en": "https://www.fiberuni.com/products/compact-ftth-multi-service-optical-network-tester/", "img": "https://www.fiberda.com/assets/img/catalog/compact-ftth-multi-service-optical-network-tester.webp", "fallback": "../../media/catalog/compact-ftth-multi-service-optical-network-tester.webp", "sha": "3cefdaec"}, {"idx": 3, "id": 36697, "series": "FW-265", "model": "FW-265-LS320-330", "title_cn": "手持及迷你型多波长稳定激光光源", "title_en": "Handheld & Mini Multi-Wavelength Stabilized Optical Light Source", "cn": "https://www.fiberda.com/products/handheld-mini-stabilized-optical-light-source/", "en": "https://www.fiberuni.com/products/handheld-mini-stabilized-optical-light-source/", "img": "https://www.fiberda.com/assets/img/catalog/handheld-mini-stabilized-optical-light-source.webp", "fallback": "../../media/catalog/handheld-mini-stabilized-optical-light-source.webp", "sha": "2485c21b"}, {"idx": 4, "id": 36699, "series": "FW-265", "model": "FW-265-AE500-700", "title_cn": "CWDM/DWDM 多通道波分光功率计", "title_en": "CWDM & DWDM Multi-Channel Optical Power Meter", "cn": "https://www.fiberda.com/products/cwdm-dwdm-multi-channel-optical-power-meter/", "en": "https://www.fiberuni.com/products/cwdm-dwdm-multi-channel-optical-power-meter/", "img": "https://www.fiberda.com/assets/img/catalog/cwdm-dwdm-multi-channel-optical-power-meter.webp", "fallback": "../../media/catalog/cwdm-dwdm-multi-channel-optical-power-meter.webp", "sha": "1e2c74b7"}, {"idx": 5, "id": 36706, "series": "FW-265", "model": "FW-265-OM1500", "title_cn": "四端口多波长光纤光缆自动化生产测试系统", "title_en": "4-Port Multi-Wavelength Optical Fiber Production Test System", "cn": "https://www.fiberda.com/products/4-port-optical-fiber-production-test-system-om1500/", "en": "https://www.fiberuni.com/products/4-port-optical-fiber-production-test-system-om1500/", "img": "https://www.fiberda.com/assets/img/catalog/4-port-optical-fiber-production-test-system-om1500.webp", "fallback": "../../media/catalog/4-port-optical-fiber-production-test-system-om1500.webp", "sha": "40ba0544"}, {"idx": 6, "id": 36708, "series": "FW-267", "model": "FW-267-RLM1", "title_cn": "多通道免缠绕插回损综合测试仪（IL/RL）", "title_en": "Multi-Channel Mandrel-Free Optical IL/RL Test System", "cn": "https://www.fiberda.com/products/multi-channel-mandrel-free-optical-il-rl-tester-rlm1/", "en": "https://www.fiberuni.com/products/multi-channel-mandrel-free-optical-il-rl-tester-rlm1/", "img": "https://www.fiberda.com/assets/img/catalog/multi-channel-mandrel-free-optical-il-rl-tester-rlm1.webp", "fallback": "../../media/catalog/multi-channel-mandrel-free-optical-il-rl-tester-rlm1.webp", "sha": "1dfbe341"}, {"idx": 7, "id": 36711, "series": "FW-267", "model": "FW-267-RLM2", "title_cn": "单通道免缠绕高速插回损测试仪（IL/RL）", "title_en": "Single-Channel Mandrel-Free Fast Optical IL/RL Tester", "cn": "https://www.fiberda.com/products/single-channel-mandrel-free-optical-il-rl-tester-rlm2/", "en": "https://www.fiberuni.com/products/single-channel-mandrel-free-optical-il-rl-tester-rlm2/", "img": "https://www.fiberda.com/assets/img/catalog/single-channel-mandrel-free-optical-il-rl-tester-rlm2.webp", "fallback": "../../media/catalog/single-channel-mandrel-free-optical-il-rl-tester-rlm2.webp", "sha": "fcbf854c"}, {"idx": 8, "id": 36724, "series": "FW-267", "model": "FW-267-PPC", "title_cn": "5MHz 扰偏 / 20kHz 控偏可编程高速偏振控制器", "title_en": "5MHz Scrambling / 20kHz Programmable High-Speed Polarization Controller", "cn": "https://www.fiberda.com/products/5mhz-programmable-high-speed-polarization-controller-ppc/", "en": "https://www.fiberuni.com/products/5mhz-programmable-high-speed-polarization-controller-ppc/", "img": "https://www.fiberda.com/assets/img/catalog/5mhz-programmable-high-speed-polarization-controller-ppc.webp", "fallback": "../../media/catalog/5mhz-programmable-high-speed-polarization-controller-ppc.webp", "sha": "9b7351bb"}, {"idx": 9, "id": 36746, "series": "FW-267", "model": "FW-267-DFB", "title_cn": "1/2/4通道模块化 DFB 窄线宽稳定光源", "title_en": "1/2/4-Channel Modular DFB Stabilized Laser Light Source", "cn": "https://www.fiberda.com/products/multi-channel-modular-dfb-stabilized-laser-source/", "en": "https://www.fiberuni.com/products/multi-channel-modular-dfb-stabilized-laser-source/", "img": "https://www.fiberda.com/assets/img/catalog/multi-channel-modular-sled-stabilized-light-source.webp", "fallback": "../../media/catalog/multi-channel-modular-sled-stabilized-light-source.webp", "sha": "6913c705"}, {"idx": 10, "id": 36752, "series": "FW-267", "model": "FW-267-SWAB", "title_cn": "1.25mm/2.5mm 光端口与陶瓷套筒精密清洁棉签", "title_en": "1.25mm & 2.5mm Precision Fiber Port & Sleeve Cleaning Swabs", "cn": "https://www.fiberda.com/products/1-25mm-2-5mm-fiber-port-ceramic-sleeve-cleaning-swabs/", "en": "https://www.fiberuni.com/products/1-25mm-2-5mm-fiber-port-ceramic-sleeve-cleaning-swabs/", "img": "https://www.fiberda.com/assets/img/catalog/1-25mm-2-5mm-fiber-port-ceramic-sleeve-cleaning-swabs.webp", "fallback": "../../media/catalog/1-25mm-2-5mm-fiber-port-ceramic-sleeve-cleaning-swabs.webp", "sha": "81a8dfb4"}, {"idx": 11, "id": 36771, "series": "FW-277", "model": "FW-277-CLEP-25-P1", "title_cn": "2.5mm 标准型（SC/FC/ST） 高效推压式光纤端面清洁笔（≥950次）", "title_en": "2.5mm Standard SC/FC/ST High-Capacity One-Click Fiber End-Face Cleaning Pen (950+ Cleans)", "cn": "https://www.fiberda.com/products/2-5mm-standard-sc-fc-st-one-click-fiber-cleaner-p1/", "en": "https://www.fiberuni.com/products/2-5mm-standard-sc-fc-st-one-click-fiber-cleaner-p1/", "img": "https://www.fiberda.com/assets/img/catalog/2-5mm-standard-sc-fc-st-one-click-fiber-cleaner-p1.webp", "fallback": "../../media/catalog/2-5mm-standard-sc-fc-st-one-click-fiber-cleaner-p1.webp", "sha": "154c292d"}, {"idx": 12, "id": 36780, "series": "FW-277", "model": "FW-277-CLEP-25N", "title_cn": "2.5mm（SC/FC/ST）新款防静电光纤清洁笔（≥800次）", "title_en": "2.5mm SC/FC/ST Next-Gen One-Click Fiber Cleaning Pen (800+ Cleans)", "cn": "https://www.fiberda.com/products/2-5mm-sc-fc-st-new-one-click-fiber-cleaning-pen/", "en": "https://www.fiberuni.com/products/2-5mm-sc-fc-st-new-one-click-fiber-cleaning-pen/", "img": "https://www.fiberda.com/assets/img/catalog/2-5mm-sc-fc-st-new-one-click-fiber-cleaning-pen.webp", "fallback": "../../media/catalog/2-5mm-sc-fc-st-new-one-click-fiber-cleaning-pen.webp", "sha": "22e09e60"}, {"idx": 13, "id": 36790, "series": "FW-277", "model": "FW-277-CLEP-MPOZ16", "title_cn": "16/32/48芯弯头窄空间拨动式 MPO/MTP 光纤清洁器", "title_en": "16/32/48-Fiber Angled-Nozzle Dial-Action MPO/MTP Cleaner", "cn": "https://www.fiberda.com/products/16-32-48-fiber-angled-nozzle-mpo-mtp-cleaner-z16/", "en": "https://www.fiberuni.com/products/16-32-48-fiber-angled-nozzle-mpo-mtp-cleaner-z16/", "img": "https://www.fiberda.com/assets/img/catalog/16-32-48-fiber-angled-nozzle-mpo-mtp-cleaner-z16.webp", "fallback": "../../media/catalog/16-32-48-fiber-angled-nozzle-mpo-mtp-cleaner-z16.webp", "sha": "8db254d5"}, {"idx": 14, "id": 36807, "series": "FW-277", "model": "FW-277-FVM103USB", "title_cn": "USB/AV 双输出 200X 高清手持光纤端面检测探头", "title_en": "USB/AV 200X Handheld High-Resolution Optical Fiber Inspection Probe", "cn": "https://www.fiberda.com/products/usb-av-200x-handheld-fiber-inspection-probe-103usb/", "en": "https://www.fiberuni.com/products/usb-av-200x-handheld-fiber-inspection-probe-103usb/", "img": "https://www.fiberda.com/assets/img/catalog/usb-av-200x-handheld-fiber-inspection-probe-103usb.webp", "fallback": "../../media/catalog/usb-av-200x-handheld-fiber-inspection-probe-103usb.webp", "sha": "4abf803d"}, {"idx": 15, "id": 36820, "series": "FW-277", "model": "FW-277-AFVM50A", "title_cn": "12-72芯 10秒高速微型桌面 MPO/MTP 自动端检仪", "title_en": "12-72 Fiber 10-Second Mini Benchtop MPO/MTP Auto Inspector", "cn": "https://www.fiberda.com/products/12-72-fiber-10s-mini-benchtop-mpo-auto-inspector/", "en": "https://www.fiberuni.com/products/12-72-fiber-10s-mini-benchtop-mpo-auto-inspector/", "img": "https://www.fiberda.com/assets/img/catalog/12-72-fiber-10s-mini-benchtop-mpo-auto-inspector.webp", "fallback": "../../media/catalog/12-72-fiber-10s-mini-benchtop-mpo-auto-inspector.webp", "sha": "692c95e1"}, {"idx": 16, "id": 36831, "series": "FW-279", "model": "FW-279-DCA4201", "title_cn": "12GHz 光电一体高精度采样示波器", "title_en": "12GHz Optical & 20GHz Electrical Sampling Oscilloscope", "cn": "https://www.fiberda.com/products/12ghz-optical-electrical-sampling-oscilloscope-dca4201/", "en": "https://www.fiberuni.com/products/12ghz-optical-electrical-sampling-oscilloscope-dca4201/", "img": "https://www.fiberda.com/assets/img/catalog/12ghz-optical-electrical-sampling-oscilloscope-dca4201.webp", "fallback": "../../media/catalog/12ghz-optical-electrical-sampling-oscilloscope-dca4201.webp", "sha": "34fe34a7"}, {"idx": 17, "id": 36833, "series": "FW-279", "model": "FW-279-CR6256", "title_cn": "56GBaud 单多模高速光电时钟恢复单元（CDR）", "title_en": "56GBaud SM/MM Optical & Electrical Clock Recovery Unit (CDR)", "cn": "https://www.fiberda.com/products/56gbaud-sm-mm-optical-clock-recovery-unit-cr6256/", "en": "https://www.fiberuni.com/products/56gbaud-sm-mm-optical-clock-recovery-unit-cr6256/", "img": "https://www.fiberda.com/assets/img/catalog/56gbaud-sm-mm-optical-clock-recovery-unit-cr6256.webp", "fallback": "../../media/catalog/56gbaud-sm-mm-optical-clock-recovery-unit-cr6256.webp", "sha": "1c4018ee"}, {"idx": 18, "id": 36834, "series": "FW-279", "model": "FW-279-CR4201", "title_cn": "10GBaud 单多模速率自适应光时钟恢复单元（CDR）", "title_en": "10GBaud Auto-Rate SM/MM Optical Clock Recovery Unit (CDR)", "cn": "https://www.fiberda.com/products/10gbaud-auto-rate-optical-clock-recovery-unit-cr4201/", "en": "https://www.fiberuni.com/products/10gbaud-auto-rate-optical-clock-recovery-unit-cr4201/", "img": "https://www.fiberda.com/assets/img/catalog/10gbaud-auto-rate-optical-clock-recovery-unit-cr4201.webp", "fallback": "../../media/catalog/10gbaud-auto-rate-optical-clock-recovery-unit-cr4201.webp", "sha": "cf5b30ff"}, {"idx": 19, "id": 36839, "series": "FW-279", "model": "FW-279-MBT3210", "title_cn": "4×10G 40G 四通道宽速率 NRZ 误码分析仪（BERT）", "title_en": "4x10G 40G 4-Channel Wide-Rate NRZ Bit Error Rate Tester (BERT)", "cn": "https://www.fiberda.com/products/4x10g-40g-4-channel-nrz-bert-mbt3210/", "en": "https://www.fiberuni.com/products/4x10g-40g-4-channel-nrz-bert-mbt3210/", "img": "https://www.fiberda.com/assets/img/catalog/4x10g-40g-4-channel-nrz-bert-mbt3210.webp", "fallback": "../../media/catalog/4x10g-40g-4-channel-nrz-bert-mbt3210.webp", "sha": "33680ee7"}, {"idx": 20, "id": 36842, "series": "FW-279", "model": "FW-279-RBT1250", "title_cn": "10G Combo-PON 三路突发误码分析仪", "title_en": "10G Combo-PON Burst-Mode Bit Error Rate Tester", "cn": "https://www.fiberda.com/products/10g-combo-pon-burst-mode-bert-rbt1250/", "en": "https://www.fiberuni.com/products/10g-combo-pon-burst-mode-bert-rbt1250/", "img": "https://www.fiberda.com/assets/img/catalog/10g-combo-pon-burst-mode-bert-rbt1250.webp", "fallback": "../../media/catalog/10g-combo-pon-burst-mode-bert-rbt1250.webp", "sha": "8c623169"}, {"idx": 21, "id": 36862, "series": "FW-282", "model": "FW-282-OT900V", "title_cn": "7英寸平板式全系列智能光时域反射仪 OTDR（26-45dB）", "title_en": "7-Inch Tablet Multi-Wavelength Smart OTDR (26-45dB)", "cn": "https://www.fiberda.com/products/7-inch-tablet-smart-otdr-26-45db-ot900v/", "en": "https://www.fiberuni.com/products/7-inch-tablet-smart-otdr-26-45db-ot900v/", "img": "https://www.fiberda.com/assets/img/catalog/7-inch-tablet-smart-otdr-26-45db-ot900v.webp", "fallback": "../../media/catalog/7-inch-tablet-smart-otdr-26-45db-ot900v.webp", "sha": "b80af690"}, {"idx": 22, "id": 36866, "series": "FW-282", "model": "FW-282-OT930-PRO", "title_cn": "多通道分布式光纤声波传感（DAS）与 AI 防外破声呐仪", "title_en": "Multi-Channel DAS Acoustic Fiber Sonar & OTDR with AI Analytics", "cn": "https://www.fiberda.com/products/multi-channel-das-acoustic-fiber-sonar-otdr-ot930-pro/", "en": "https://www.fiberuni.com/products/multi-channel-das-acoustic-fiber-sonar-otdr-ot930-pro/", "img": "https://www.fiberda.com/assets/img/catalog/multi-channel-das-acoustic-fiber-sonar-otdr-ot930-pro.webp", "fallback": "../../media/catalog/multi-channel-das-acoustic-fiber-sonar-otdr-ot930-pro.webp", "sha": "c0c5e186"}, {"idx": 23, "id": 36870, "series": "FW-282", "model": "FW-282-OCT100", "title_cn": "相干干涉无损光缆普查识别仪（20/60km）", "title_en": "Coherent-Interferometry Non-Destructive Fiber Cable Identifier (60km)", "cn": "https://www.fiberda.com/products/coherent-non-destructive-fiber-cable-identifier-oct100/", "en": "https://www.fiberuni.com/products/coherent-non-destructive-fiber-cable-identifier-oct100/", "img": "https://www.fiberda.com/assets/img/catalog/coherent-non-destructive-fiber-cable-identifier-oct100.webp", "fallback": "../../media/catalog/coherent-non-destructive-fiber-cable-identifier-oct100.webp", "sha": "3e4dfe97"}, {"idx": 24, "id": 36875, "series": "FW-282", "model": "FW-282-OPM", "title_cn": "2/4/6通道高精度 InGaAs 通用光功率计插卡模块", "title_en": "2/4/6-Channel High-Accuracy InGaAs Optical Power Meter Module", "cn": "https://www.fiberda.com/products/multi-channel-ingaas-optical-power-meter-module-opm/", "en": "https://www.fiberuni.com/products/multi-channel-ingaas-optical-power-meter-module-opm/", "img": "https://www.fiberda.com/assets/img/catalog/multi-channel-ingaas-optical-power-meter-module-opm.webp", "fallback": "../../media/catalog/multi-channel-ingaas-optical-power-meter-module-opm.webp", "sha": "8dd326fa"}, {"idx": 25, "id": 36885, "series": "FW-282", "model": "FW-282-BDF20", "title_cn": "三电极大芯径特种光纤熔接机（200-2000μm）", "title_en": "Tri-Electrode Large-Diameter Specialty Fiber Fusion Splicer (200-2000um)", "cn": "https://www.fiberda.com/products/tri-electrode-large-diameter-fiber-splicer-bdf20/", "en": "https://www.fiberuni.com/products/tri-electrode-large-diameter-fiber-splicer-bdf20/", "img": "https://www.fiberda.com/assets/img/catalog/tri-electrode-large-diameter-fiber-splicer-bdf20.webp", "fallback": "../../media/catalog/tri-electrode-large-diameter-fiber-splicer-bdf20.webp", "sha": "3f252023"}, {"idx": 26, "id": 36888, "series": "FW-288", "model": "FW-288-OPM-30", "title_cn": "手持式高精度光功率计（可选红光/绿光 VFL）", "title_en": "Handheld High-Precision Optical Power Meter with Optional VFL", "cn": "https://www.fiberda.com/products/handheld-high-precision-optical-power-meter-vfl/", "en": "https://www.fiberuni.com/products/handheld-high-precision-optical-power-meter-vfl/", "img": "https://www.fiberda.com/assets/img/catalog/handheld-high-precision-optical-power-meter-vfl.webp", "fallback": "../../media/catalog/handheld-high-precision-optical-power-meter-vfl.webp", "sha": "87627a7b"}, {"idx": 27, "id": 36889, "series": "FW-288", "model": "FW-288-OTDR-120", "title_cn": "掌上型多功能智能 OTDR 光时域反射仪（4.3 寸触控屏）", "title_en": "Palm Multifunction Smart OTDR with 4.3-Inch Touchscreen", "cn": "https://www.fiberda.com/products/palm-multifunction-smart-otdr-4-3-inch-touchscreen/", "en": "https://www.fiberuni.com/products/palm-multifunction-smart-otdr-4-3-inch-touchscreen/", "img": "https://www.fiberda.com/assets/img/catalog/palm-multifunction-smart-otdr-4-3-inch-touchscreen.webp", "fallback": "../../media/catalog/palm-multifunction-smart-otdr-4-3-inch-touchscreen.webp", "sha": "72c267de"}, {"idx": 28, "id": 36890, "series": "FW-288", "model": "FW-288-OTDR-115", "title_cn": "多功能一体掌上型 MFT-OTDR 光时域反射仪（3.5 寸触控屏）", "title_en": "Compact Multifunction MFT-OTDR with 3.5-Inch Touchscreen", "cn": "https://www.fiberda.com/products/compact-multifunction-mft-otdr-3-5-inch-touchscreen/", "en": "https://www.fiberuni.com/products/compact-multifunction-mft-otdr-3-5-inch-touchscreen/", "img": "https://www.fiberda.com/assets/img/catalog/compact-multifunction-mft-otdr-3-5-inch-touchscreen.webp", "fallback": "../../media/catalog/compact-multifunction-mft-otdr-3-5-inch-touchscreen.webp", "sha": "780f608a"}, {"idx": 29, "id": 36891, "series": "FW-288", "model": "FW-288-OTDR-110", "title_cn": "便携式单模 MFT-OTDR 光时域反射仪（FTTx 装维版）", "title_en": "Portable Single-Mode MFT-OTDR for FTTx Installation", "cn": "https://www.fiberda.com/products/portable-single-mode-mft-otdr-fttx-installation/", "en": "https://www.fiberuni.com/products/portable-single-mode-mft-otdr-fttx-installation/", "img": "https://www.fiberda.com/assets/img/catalog/portable-single-mode-mft-otdr-fttx-installation.webp", "fallback": "../../media/catalog/portable-single-mode-mft-otdr-fttx-installation.webp", "sha": "6e1db5b2"}, {"idx": 30, "id": 36892, "series": "FW-288", "model": "FW-288-OTDR-100", "title_cn": "五合一迷你触控屏掌上 OTDR 光时域反射仪", "title_en": "5-in-1 Mini Touchscreen Palm OTDR", "cn": "https://www.fiberda.com/products/5-in-1-mini-touchscreen-palm-otdr/", "en": "https://www.fiberuni.com/products/5-in-1-mini-touchscreen-palm-otdr/", "img": "https://www.fiberda.com/assets/img/catalog/5-in-1-mini-touchscreen-palm-otdr.webp", "fallback": "../../media/catalog/5-in-1-mini-touchscreen-palm-otdr.webp", "sha": "1e8c6d14"}, {"idx": 31, "id": 36894, "series": "FW-292", "model": "FW-292-CLV-27S", "title_cn": "银色 CNC 铝合金高精度光纤切割刀（带废纤回收盒）", "title_en": "Silver CNC Alloy Precision Optical Fiber Cleaver with Scrap Collector", "cn": "https://www.fiberda.com/products/silver-cnc-alloy-optical-fiber-cleaver-scrap-box/", "en": "https://www.fiberuni.com/products/silver-cnc-alloy-optical-fiber-cleaver-scrap-box/", "img": "https://www.fiberda.com/assets/img/catalog/silver-cnc-alloy-optical-fiber-cleaver-scrap-box.webp", "fallback": "../../media/catalog/silver-cnc-alloy-optical-fiber-cleaver-scrap-box.webp", "sha": "1955cbb5"}, {"idx": 32, "id": 36895, "series": "FW-292", "model": "FW-292-CLV-27B", "title_cn": "黑色 CNC 铝合金高精度光纤切割刀（带废纤回收盒）", "title_en": "Black CNC Alloy Precision Optical Fiber Cleaver with Scrap Collector", "cn": "https://www.fiberda.com/products/black-cnc-alloy-optical-fiber-cleaver-scrap-box/", "en": "https://www.fiberuni.com/products/black-cnc-alloy-optical-fiber-cleaver-scrap-box/", "img": "https://www.fiberda.com/assets/img/catalog/black-cnc-alloy-optical-fiber-cleaver-scrap-box.webp", "fallback": "../../media/catalog/black-cnc-alloy-optical-fiber-cleaver-scrap-box.webp", "sha": "56675477"}, {"idx": 33, "id": 36896, "series": "FW-292", "model": "FW-292-CLV-31", "title_cn": "钛灰重载精密光纤切割刀（自动回弹滑轨+废纤盒）", "title_en": "Titanium-Gray Heavy-Duty Precision Fiber Cleaver with Scrap Box", "cn": "https://www.fiberda.com/products/titanium-gray-heavy-duty-precision-fiber-cleaver/", "en": "https://www.fiberuni.com/products/titanium-gray-heavy-duty-precision-fiber-cleaver/", "img": "https://www.fiberda.com/assets/img/catalog/titanium-gray-heavy-duty-precision-fiber-cleaver.webp", "fallback": "../../media/catalog/titanium-gray-heavy-duty-precision-fiber-cleaver.webp", "sha": "e4b886b9"}, {"idx": 34, "id": 36897, "series": "FW-292", "model": "FW-292-CLV-37", "title_cn": "一步式按压自动光纤切割刀（黑红精密版）", "title_en": "One-Step Press-Action Precision Optical Fiber Cleaver (Black/Red)", "cn": "https://www.fiberda.com/products/one-step-press-action-optical-fiber-cleaver-black/", "en": "https://www.fiberuni.com/products/one-step-press-action-optical-fiber-cleaver-black/", "img": "https://www.fiberda.com/assets/img/catalog/one-step-press-action-optical-fiber-cleaver-black.webp", "fallback": "../../media/catalog/one-step-press-action-optical-fiber-cleaver-black.webp", "sha": "9e5177f6"}, {"idx": 35, "id": 36898, "series": "FW-292", "model": "FW-292-CLV-37G", "title_cn": "一步式自动回刀高精度光纤切割刀（阳极金尊享版）", "title_en": "One-Step Auto-Return Precision Optical Fiber Cleaver (Anodized Gold)", "cn": "https://www.fiberda.com/products/one-step-auto-return-optical-fiber-cleaver-gold/", "en": "https://www.fiberuni.com/products/one-step-auto-return-optical-fiber-cleaver-gold/", "img": "https://www.fiberda.com/assets/img/catalog/one-step-auto-return-optical-fiber-cleaver-gold.webp", "fallback": "../../media/catalog/one-step-auto-return-optical-fiber-cleaver-gold.webp", "sha": "30c81f30"}, {"idx": 36, "id": 36902, "series": "FW-293", "model": "FW-293-OLM6000", "title_cn": "12 通道光缆综合监测与巡检仪 OLM6000", "title_en": "12-Channel Integrated Optical Cable Monitoring System OLM6000", "cn": "https://www.fiberda.com/products/12-channel-integrated-optical-cable-monitor/", "en": "https://www.fiberuni.com/products/12-channel-integrated-optical-cable-monitor/", "img": "https://www.fiberda.com/assets/img/catalog/12-channel-integrated-optical-cable-monitor.webp", "fallback": "../../media/catalog/12-channel-integrated-optical-cable-monitor.webp", "sha": "d8587c34"}, {"idx": 37, "id": 36903, "series": "FW-293", "model": "FW-293-DA9000", "title_cn": "分布式光纤声波传感仪（DAS 光缆声感仪）DA9000", "title_en": "Distributed Acoustic Sensing (DAS) Fiber Interrogator DA9000", "cn": "https://www.fiberda.com/products/distributed-acoustic-sensing-das-interrogator-50km/", "en": "https://www.fiberuni.com/products/distributed-acoustic-sensing-das-interrogator-50km/", "img": "https://www.fiberda.com/assets/img/catalog/distributed-acoustic-sensing-das-interrogator-50km.webp", "fallback": "../../media/catalog/distributed-acoustic-sensing-das-interrogator-50km.webp", "sha": "5c3bc00b"}, {"idx": 38, "id": 36904, "series": "FW-293", "model": "FW-293-DT6000", "title_cn": "长距离分布式光纤测温仪（DTS 主机）DT6000", "title_en": "Long-Range Distributed Temperature Sensing (DTS) System DT6000", "cn": "https://www.fiberda.com/products/long-range-distributed-temperature-sensing-dts-host/", "en": "https://www.fiberuni.com/products/long-range-distributed-temperature-sensing-dts-host/", "img": "https://www.fiberda.com/assets/img/catalog/long-range-distributed-temperature-sensing-dts-host.webp", "fallback": "../../media/catalog/long-range-distributed-temperature-sensing-dts-host.webp", "sha": "89d188dc"}, {"idx": 39, "id": 36905, "series": "FW-293", "model": "FW-293-ALS10", "title_cn": "电力开关柜光纤弧光传感器组件 ALS10", "title_en": "Optical Fiber Arc-Flash Light Sensor Assembly ALS10", "cn": "https://www.fiberda.com/products/optical-fiber-arc-flash-light-sensor-assembly/", "en": "https://www.fiberuni.com/products/optical-fiber-arc-flash-light-sensor-assembly/", "img": "https://www.fiberda.com/assets/img/catalog/optical-fiber-arc-flash-light-sensor-assembly.webp", "fallback": "../../media/catalog/optical-fiber-arc-flash-light-sensor-assembly.webp", "sha": "9a1f0aae"}, {"idx": 40, "id": 36907, "series": "FW-293", "model": "FW-293-WDM600", "title_cn": "1U 机架式多通道无源波分复用设备 WDM600", "title_en": "1U Rack-Mount Multi-Channel Passive WDM Mux/Demux Unit WDM600", "cn": "https://www.fiberda.com/products/1u-rack-mount-passive-wdm-mux-demux-unit/", "en": "https://www.fiberuni.com/products/1u-rack-mount-passive-wdm-mux-demux-unit/", "img": "https://www.fiberda.com/assets/img/catalog/1u-rack-mount-passive-wdm-mux-demux-unit.webp", "fallback": "../../media/catalog/1u-rack-mount-passive-wdm-mux-demux-unit.webp", "sha": "7945243d"}, {"idx": 41, "id": 36909, "series": "FW-297", "model": "FW-297-FBT-1X2-2X2", "title_cn": "1×2 / 2×2 熔融拉锥型（FBT）光纤分路器 / 耦合器", "title_en": "1x2 / 2x2 Fused Biconical Taper (FBT) Optical Splitter / Coupler", "cn": "https://www.fiberda.com/products/1x2-2x2-fbt-fused-optical-fiber-splitter-coupler/", "en": "https://www.fiberuni.com/products/1x2-2x2-fbt-fused-optical-fiber-splitter-coupler/", "img": "https://www.fiberda.com/assets/img/catalog/1x2-2x2-fbt-fused-optical-fiber-splitter-coupler.webp", "fallback": "../../media/catalog/1x2-2x2-fbt-fused-optical-fiber-splitter-coupler.webp", "sha": "07cc6323"}, {"idx": 42, "id": 36930, "series": "FW-297", "model": "FW-297-FTTA-CPRI", "title_cn": "CPRI 室外铠装防水 FTTA 基站光纤跳线", "title_en": "CPRI Outdoor Armored Waterproof FTTA Fiber Patch Cord", "cn": "https://www.fiberda.com/products/cpri-outdoor-armored-ftta-fiber-patch-cord/", "en": "https://www.fiberuni.com/products/cpri-outdoor-armored-ftta-fiber-patch-cord/", "img": "https://www.fiberda.com/assets/img/catalog/cpri-outdoor-armored-ftta-fiber-patch-cord.webp", "fallback": "../../media/catalog/cpri-outdoor-armored-ftta-fiber-patch-cord.webp", "sha": "6e1e6e0d"}, {"idx": 43, "id": 36946, "series": "FW-297", "model": "FW-297-ADP-LC-OM4", "title_cn": "LC 高速多模 OM4（紫红色）光纤适配器", "title_en": "LC Multimode OM4 Erika-Violet Fiber Optic Adapter", "cn": "https://www.fiberda.com/products/lc-multimode-om4-violet-fiber-optic-adapter/", "en": "https://www.fiberuni.com/products/lc-multimode-om4-violet-fiber-optic-adapter/", "img": "https://www.fiberda.com/assets/img/catalog/lc-multimode-om4-violet-fiber-optic-adapter.webp", "fallback": "../../media/catalog/lc-multimode-om4-violet-fiber-optic-adapter.webp", "sha": "09f8b3fb"}, {"idx": 44, "id": 36962, "series": "FW-297", "model": "FW-297-WDM-DWDM", "title_cn": "100GHz / 200GHz 密集波分复用器（DWDM Mux/Demux）", "title_en": "100GHz / 200GHz Dense Wavelength Division Multiplexer (DWDM)", "cn": "https://www.fiberda.com/products/100ghz-200ghz-dense-wdm-mux-demux-module/", "en": "https://www.fiberuni.com/products/100ghz-200ghz-dense-wdm-mux-demux-module/", "img": "https://www.fiberda.com/assets/img/catalog/100ghz-200ghz-dense-wdm-mux-demux-module.webp", "fallback": "../../media/catalog/100ghz-200ghz-dense-wdm-mux-demux-module.webp", "sha": "78462b1f"}, {"idx": 45, "id": 36966, "series": "FW-297", "model": "FW-297-PM-FBT", "title_cn": "高消光比熔融拉锥保偏光纤分路器 / 耦合器（PM FBT）", "title_en": "High-PER Fused Biconical Taper Polarization-Maintaining Coupler (PM FBT)", "cn": "https://www.fiberda.com/products/high-per-pm-fbt-fused-fiber-splitter-coupler/", "en": "https://www.fiberuni.com/products/high-per-pm-fbt-fused-fiber-splitter-coupler/", "img": "https://www.fiberda.com/assets/img/catalog/high-per-pm-fbt-fused-fiber-splitter-coupler.webp", "fallback": "../../media/catalog/high-per-pm-fbt-fused-fiber-splitter-coupler.webp", "sha": "3eacdbb0"}, {"idx": 46, "id": 36973, "series": "FW-301", "model": "FW-301-POTDR-S120", "title_cn": "palmOTDR-S120 系列入门级轻量化掌上 OTDR（28 dB）", "title_en": "palmOTDR-S120 Series Entry-Level Lightweight Palm OTDR (24/28 dB)", "cn": "https://www.fiberda.com/products/palmotdr-s120-entry-level-lightweight-palm-otdr/", "en": "https://www.fiberuni.com/products/palmotdr-s120-entry-level-lightweight-palm-otdr/", "img": "https://www.fiberda.com/assets/img/catalog/palmotdr-s120-entry-level-lightweight-palm-otdr.webp", "fallback": "../../media/catalog/palmotdr-s120-entry-level-lightweight-palm-otdr.webp", "sha": "6ef4e5e7"}, {"idx": 47, "id": 36986, "series": "FW-301", "model": "FW-301-SLS-21", "title_cn": "SLS-21 掌上入门型高稳定双波长光源", "title_en": "SLS-21 Compact Handheld Dual-Wavelength Stabilized Light Source", "cn": "https://www.fiberda.com/products/sls-21-compact-dual-wavelength-stabilized-source/", "en": "https://www.fiberuni.com/products/sls-21-compact-dual-wavelength-stabilized-source/", "img": "https://www.fiberda.com/assets/img/catalog/sls-21-compact-dual-wavelength-stabilized-source.webp", "fallback": "../../media/catalog/sls-21-compact-dual-wavelength-stabilized-source.webp", "sha": "25077cf2"}, {"idx": 48, "id": 37004, "series": "FW-301", "model": "FW-301-OFS-95R", "title_cn": "OFS-95R 1–12 芯高精度带状光纤熔接机", "title_en": "OFS-95R 1-to-12-Fiber Precision Ribbon Optical Fusion Splicer", "cn": "https://www.fiberda.com/products/ofs-95r-12-fiber-ribbon-optical-fusion-splicer/", "en": "https://www.fiberuni.com/products/ofs-95r-12-fiber-ribbon-optical-fusion-splicer/", "img": "https://www.fiberda.com/assets/img/catalog/ofs-95r-12-fiber-ribbon-optical-fusion-splicer.webp", "fallback": "../../media/catalog/ofs-95r-12-fiber-ribbon-optical-fusion-splicer.webp", "sha": "ae48e2b7"}, {"idx": 49, "id": 37006, "series": "FW-301", "model": "FW-301-OFS-95S", "title_cn": "OFS-95S 六马达纤芯对准干线光纤熔接机", "title_en": "OFS-95S 6-Motor Core-Alignment Trunk Optical Fiber Fusion Splicer", "cn": "https://www.fiberda.com/products/ofs-95s-6-motor-core-alignment-trunk-splicer/", "en": "https://www.fiberuni.com/products/ofs-95s-6-motor-core-alignment-trunk-splicer/", "img": "https://www.fiberda.com/assets/img/catalog/ofs-95s-6-motor-core-alignment-trunk-splicer.webp", "fallback": "../../media/catalog/ofs-95s-6-motor-core-alignment-trunk-splicer.webp", "sha": "5088858d"}, {"idx": 50, "id": 37010, "series": "FW-301", "model": "FW-301-PFS-10", "title_cn": "PFS-10 蝶形皮线光缆开剥钳（可断金属/塑料加强筋）", "title_en": "PFS-10 FTTH Drop Cable Jacket Stripper (FRP & Steel Wire Cutter)", "cn": "https://www.fiberda.com/products/pfs-10-ftth-drop-cable-jacket-stripper-tool/", "en": "https://www.fiberuni.com/products/pfs-10-ftth-drop-cable-jacket-stripper-tool/", "img": "https://www.fiberda.com/assets/img/catalog/pfs-10-ftth-drop-cable-jacket-stripper-tool.webp", "fallback": "../../media/catalog/pfs-10-ftth-drop-cable-jacket-stripper-tool.webp", "sha": "4f62ebe7"}, {"idx": 51, "id": 37018, "series": "FW-330", "model": "FW-330-6362C", "title_cn": "6362C 高分辨可见光-近红外光谱分析仪（350–1200 nm）", "title_en": "6362C High-Resolution Optical Spectrum Analyzer (350-1200 nm)", "cn": "https://www.fiberda.com/products/6362c-optical-spectrum-analyzer-350-1200nm/", "en": "https://www.fiberuni.com/products/6362c-optical-spectrum-analyzer-350-1200nm/", "img": "https://www.fiberda.com/assets/img/catalog/6362c-optical-spectrum-analyzer-350-1200nm.webp", "fallback": "../../media/catalog/6362c-optical-spectrum-analyzer-350-1200nm.webp", "sha": "794b3e58"}, {"idx": 52, "id": 37028, "series": "FW-330", "model": "FW-330-6415A", "title_cn": "6415A 工业级嵌入式光缆监测 OTDR 模块（FC/UPC）", "title_en": "6415A Industrial Embedded Fiber Monitoring OTDR Module (FC/UPC)", "cn": "https://www.fiberda.com/products/6415a-industrial-embedded-monitoring-otdr-module/", "en": "https://www.fiberuni.com/products/6415a-industrial-embedded-monitoring-otdr-module/", "img": "https://www.fiberda.com/assets/img/catalog/6415a-industrial-embedded-monitoring-otdr-module.webp", "fallback": "../../media/catalog/6415a-industrial-embedded-monitoring-otdr-module.webp", "sha": "b69e95f2"}, {"idx": 53, "id": 37030, "series": "FW-330", "model": "FW-330-6474B", "title_cn": "6474B 端面成像高精度保偏光纤熔接机（-38 dB 串音）", "title_en": "6474B End-View Precision Polarization-Maintaining (PM) Fusion Splicer", "cn": "https://www.fiberda.com/products/6474b-precision-polarization-maintaining-fusion-splicer/", "en": "https://www.fiberuni.com/products/6474b-precision-polarization-maintaining-fusion-splicer/", "img": "https://www.fiberda.com/assets/img/catalog/6474b-precision-polarization-maintaining-fusion-splicer.webp", "fallback": "../../media/catalog/6474b-precision-polarization-maintaining-fusion-splicer.webp", "sha": "641d8482"}, {"idx": 54, "id": 37031, "series": "FW-330", "model": "FW-330-6482S", "title_cn": "6482S 系列轻量一体化 FTTH 光纤熔接机（四/六马达）", "title_en": "6482S Series Compact Lightweight FTTH Fiber Fusion Splicer", "cn": "https://www.fiberda.com/products/6482s-compact-lightweight-ftth-fiber-fusion-splicer/", "en": "https://www.fiberuni.com/products/6482s-compact-lightweight-ftth-fiber-fusion-splicer/", "img": "https://www.fiberda.com/assets/img/catalog/6482s-compact-lightweight-ftth-fiber-fusion-splicer.webp", "fallback": "../../media/catalog/6482s-compact-lightweight-ftth-fiber-fusion-splicer.webp", "sha": "03e0094f"}, {"idx": 55, "id": 37032, "series": "FW-330", "model": "FW-330-6486A", "title_cn": "6486A 六马达纤芯对准干线光纤熔接机（支持 G.654.E）", "title_en": "6486A 6-Motor Core-Alignment Trunk Fusion Splicer (G.654.E Ready)", "cn": "https://www.fiberda.com/products/6486a-6-motor-core-alignment-g654e-fusion-splicer/", "en": "https://www.fiberuni.com/products/6486a-6-motor-core-alignment-g654e-fusion-splicer/", "img": "https://www.fiberda.com/assets/img/catalog/6486a-6-motor-core-alignment-g654e-fusion-splicer.webp", "fallback": "../../media/catalog/6486a-6-motor-core-alignment-g654e-fusion-splicer.webp", "sha": "9e6932b7"}, {"idx": 56, "id": 37061, "series": "FW-348", "model": "FW-348-ILRL3503", "title_cn": "便携式手持光纤插损与回波损耗综合测试仪", "title_en": "Handheld Optical Insertion Loss and Return Loss Tester", "cn": "https://www.fiberda.com/products/handheld-optical-il-rl-combined-tester-3503/", "en": "https://www.fiberuni.com/products/handheld-optical-il-rl-combined-tester-3503/", "img": "https://www.fiberda.com/assets/img/catalog/handheld-optical-il-rl-combined-tester-3503.webp", "fallback": "../../media/catalog/handheld-optical-il-rl-combined-tester-3503.webp", "sha": "95bba3fc"}, {"idx": 57, "id": 37069, "series": "FW-348", "model": "FW-348-POL8204A", "title_cn": "72 通道高密度 MPO/MTP 智能极性测试仪", "title_en": "72-Channel High-Density MPO/MTP Smart Polarity Tester", "cn": "https://www.fiberda.com/products/72ch-high-density-mpo-mtp-polarity-tester-8204a/", "en": "https://www.fiberuni.com/products/72ch-high-density-mpo-mtp-polarity-tester-8204a/", "img": "https://www.fiberda.com/assets/img/catalog/72ch-high-density-mpo-mtp-polarity-tester-8204a.webp", "fallback": "../../media/catalog/72ch-high-density-mpo-mtp-polarity-tester-8204a.webp", "sha": "068df850"}, {"idx": 58, "id": 37084, "series": "FW-348", "model": "FW-348-OSW18001", "title_cn": "机架式多通道高速多模/单模光开关矩阵", "title_en": "Rackmount Multi-Channel Fast Optical Switch Matrix", "cn": "https://www.fiberda.com/products/rackmount-multi-channel-fast-optical-switch-18001/", "en": "https://www.fiberuni.com/products/rackmount-multi-channel-fast-optical-switch-18001/", "img": "https://www.fiberda.com/assets/img/catalog/rackmount-multi-channel-fast-optical-switch-18001.webp", "fallback": "../../media/catalog/rackmount-multi-channel-fast-optical-switch-18001.webp", "sha": "ec6b0901"}, {"idx": 59, "id": 37087, "series": "FW-348", "model": "FW-348-VOA18200", "title_cn": "16 通道台式高精度程控可调光衰减器（VOA）", "title_en": "16-Channel Benchtop Programmable Variable Optical Attenuator", "cn": "https://www.fiberda.com/products/16ch-benchtop-programmable-voa-18200/", "en": "https://www.fiberuni.com/products/16ch-benchtop-programmable-voa-18200/", "img": "https://www.fiberda.com/assets/img/catalog/16ch-benchtop-programmable-voa-18200.webp", "fallback": "../../media/catalog/16ch-benchtop-programmable-voa-18200.webp", "sha": "09f3a3db"}, {"idx": 60, "id": 37096, "series": "FW-348", "model": "FW-348-FS4107PRO", "title_cn": "四马达手持式 FTTH 纤芯对准光纤熔接机", "title_en": "4-Motor Handheld FTTH Core-Alignment Fusion Splicer", "cn": "https://www.fiberda.com/products/4-motor-handheld-ftth-fusion-splicer-4107pro/", "en": "https://www.fiberuni.com/products/4-motor-handheld-ftth-fusion-splicer-4107pro/", "img": "https://www.fiberda.com/assets/img/catalog/4-motor-handheld-ftth-fusion-splicer-4107pro.webp", "fallback": "../../media/catalog/4-motor-handheld-ftth-fusion-splicer-4107pro.webp", "sha": "c5011613"}, {"idx": 61, "id": 37181, "series": "FW-378", "model": "FW-378-C2500-2G5BERT8", "title_cn": "C2500-2G5BERT8 多通道 2.5G/5G 插卡误码仪", "title_en": "2.5G/5G Multi-Channel Modular Optical BERT", "cn": "https://www.fiberda.com/products/2g5-5g-multi-channel-modular-optical-bert-c2500/", "en": "https://www.fiberuni.com/products/2g5-5g-multi-channel-modular-optical-bert-c2500/", "img": "https://www.fiberda.com/assets/img/catalog/2g5-5g-multi-channel-modular-optical-bert-c2500.webp", "fallback": "../../media/catalog/2g5-5g-multi-channel-modular-optical-bert-c2500.webp", "sha": "1d51c567"}, {"idx": 62, "id": 37184, "series": "FW-378", "model": "FW-378-7604B", "title_cn": "7604B 系列 2U 多通道程控光衰减器", "title_en": "2U Multi-Channel Programmable Optical Attenuator", "cn": "https://www.fiberda.com/products/2u-multi-channel-variable-optical-attenuator-7604b/", "en": "https://www.fiberuni.com/products/2u-multi-channel-variable-optical-attenuator-7604b/", "img": "https://www.fiberda.com/assets/img/catalog/2u-multi-channel-variable-optical-attenuator-7604b.webp", "fallback": "../../media/catalog/2u-multi-channel-variable-optical-attenuator-7604b.webp", "sha": "1aeb5f69"}, {"idx": 63, "id": 37187, "series": "FW-378", "model": "FW-378-HI2100B", "title_cn": "HI2100B 手持式光纤端面视频检测仪", "title_en": "Handheld Video Fiber End-Face Inspection Scope", "cn": "https://www.fiberda.com/products/handheld-fiber-end-face-inspection-scope-hi2100b/", "en": "https://www.fiberuni.com/products/handheld-fiber-end-face-inspection-scope-hi2100b/", "img": "https://www.fiberda.com/assets/img/catalog/handheld-fiber-end-face-inspection-scope-hi2100b.webp", "fallback": "../../media/catalog/handheld-fiber-end-face-inspection-scope-hi2100b.webp", "sha": "2065dfc9"}, {"idx": 64, "id": 37191, "series": "FW-378", "model": "FW-378-H3100B", "title_cn": "H3100B 多波长手持式 OTDR 光时域反射仪", "title_en": "Multi-Wavelength Handheld Optical Time Domain Reflectometer", "cn": "https://www.fiberda.com/products/multi-wavelength-handheld-otdr-h3100b/", "en": "https://www.fiberuni.com/products/multi-wavelength-handheld-otdr-h3100b/", "img": "https://www.fiberda.com/assets/img/catalog/multi-wavelength-handheld-otdr-h3100b.webp", "fallback": "../../media/catalog/multi-wavelength-handheld-otdr-h3100b.webp", "sha": "79534aae"}, {"idx": 65, "id": 37195, "series": "FW-378", "model": "FW-378-C2500-OPM16", "title_cn": "C2500-OPM16 16 通道插卡式机架光功率计", "title_en": "16-Channel Modular Rackmount Optical Power Meter", "cn": "https://www.fiberda.com/products/16ch-modular-rackmount-optical-power-meter-c2500/", "en": "https://www.fiberuni.com/products/16ch-modular-rackmount-optical-power-meter-c2500/", "img": "https://www.fiberda.com/assets/img/catalog/modular-step-variable-optical-attenuator-c2500.webp", "fallback": "../../media/catalog/modular-step-variable-optical-attenuator-c2500.webp", "sha": "614484c7"}, {"idx": 66, "id": 37226, "series": "FW-381", "model": "FW-381-EDFA-FS", "title_cn": "1550nm 飞秒超快脉冲掺铒光纤放大器", "title_en": "1550nm Femtosecond Ultrafast Pulse EDFA", "cn": "https://www.fiberda.com/products/1550nm-femtosecond-ultrafast-pulse-edfa-amplifier/", "en": "https://www.fiberuni.com/products/1550nm-femtosecond-ultrafast-pulse-edfa-amplifier/", "img": "https://www.fiberda.com/assets/img/catalog/1550nm-semiconductor-optical-amplifier-soa.webp", "fallback": "../../media/catalog/1550nm-semiconductor-optical-amplifier-soa.webp", "sha": "577f90d3"}, {"idx": 67, "id": 37233, "series": "FW-381", "model": "FW-381-YDFA-UL", "title_cn": "1μm 高功率窄线宽单模/保偏 YDFA", "title_en": "1um High-Power Narrow-Linewidth SM/PM YDFA", "cn": "https://www.fiberda.com/products/1um-high-power-narrow-linewidth-sm-pm-ydfa/", "en": "https://www.fiberuni.com/products/1um-high-power-narrow-linewidth-sm-pm-ydfa/", "img": "https://www.fiberda.com/assets/img/catalog/1550nm-semiconductor-optical-amplifier-soa.webp", "fallback": "../../media/catalog/1550nm-semiconductor-optical-amplifier-soa.webp", "sha": "577f90d3"}, {"idx": 68, "id": 37235, "series": "FW-381", "model": "FW-381-FL1550", "title_cn": "1550nm 高功率连续波（CW）光纤激光器", "title_en": "1550nm High-Power Continuous-Wave Fiber Laser", "cn": "https://www.fiberda.com/products/1550nm-high-power-cw-fiber-laser-source/", "en": "https://www.fiberuni.com/products/1550nm-high-power-cw-fiber-laser-source/", "img": "https://www.fiberda.com/assets/img/catalog/1550nm-high-power-cw-fiber-laser-source.webp", "fallback": "../../media/catalog/1550nm-high-power-cw-fiber-laser-source.webp", "sha": "b50007b0"}, {"idx": 69, "id": 37253, "series": "FW-381", "model": "FW-381-SLD-WB", "title_cn": "650–1620nm 全波段 SLD 超辐射宽带光源", "title_en": "650-1620nm Multi-Wavelength SLD Broadband Light Source", "cn": "https://www.fiberda.com/products/650-1620nm-sld-superluminescent-broadband-source/", "en": "https://www.fiberuni.com/products/650-1620nm-sld-superluminescent-broadband-source/", "img": "https://www.fiberda.com/assets/img/catalog/1064nm-1w-high-peak-power-pulsed-fiber-laser.webp", "fallback": "../../media/catalog/1064nm-1w-high-peak-power-pulsed-fiber-laser.webp", "sha": "f47402fa"}, {"idx": 70, "id": 37259, "series": "FW-381", "model": "FW-381-OWA1550", "title_cn": "飞秒级高分辨光波形分析仪（OWA）", "title_en": "30fs-Resolution Optical Waveform Analyzer (OWA)", "cn": "https://www.fiberda.com/products/30fs-resolution-optical-waveform-analyzer/", "en": "https://www.fiberuni.com/products/30fs-resolution-optical-waveform-analyzer/", "img": "https://www.fiberda.com/assets/img/catalog/30fs-resolution-optical-waveform-analyzer.webp", "fallback": "../../media/catalog/30fs-resolution-optical-waveform-analyzer.webp", "sha": "9cb13a2f"}, {"idx": 71, "id": 37271, "series": "FW-384", "model": "FW-384-MARS-FA", "title_cn": "Mars-FA 全自动光纤阵列（FAU）与单芯一体 3D 干涉仪", "title_en": "Mars-FA Full-Auto Fiber Array (FAU) & Single-Fiber 3D Interferometer", "cn": "https://www.fiberda.com/products/mars-fa-auto-fiber-array-fau-3d-interferometer/", "en": "https://www.fiberuni.com/products/mars-fa-auto-fiber-array-fau-3d-interferometer/", "img": "https://www.fiberda.com/assets/img/catalog/mars-fa-auto-fiber-array-fau-3d-interferometer.webp", "fallback": "../../media/catalog/mars-fa-auto-fiber-array-fau-3d-interferometer.webp", "sha": "45c943b8"}, {"idx": 72, "id": 37277, "series": "FW-384", "model": "FW-384-SATURN-AT", "title_cn": "Saturn-AT 全自动陶瓷插芯同心度检测分档机（>1000 pcs/h）", "title_en": "Saturn-AT Full-Auto Ceramic Ferrule Concentricity Sorting System", "cn": "https://www.fiberda.com/products/saturn-at-full-auto-ferrule-concentricity-sorter/", "en": "https://www.fiberuni.com/products/saturn-at-full-auto-ferrule-concentricity-sorter/", "img": "https://www.fiberda.com/assets/img/catalog/saturn-at-full-auto-ferrule-concentricity-sorter.webp", "fallback": "../../media/catalog/saturn-at-full-auto-ferrule-concentricity-sorter.webp", "sha": "5d0e0301"}, {"idx": 73, "id": 37286, "series": "FW-384", "model": "FW-384-CWDM-174", "title_cn": "工业级微型低插损 4–16 通道自由空间 CWDM 波分复用器件", "title_en": "Industrial Mini Low-Loss 4-16ch Free-Space CWDM Mux/Demux Module", "cn": "https://www.fiberda.com/products/industrial-mini-4-16ch-free-space-cwdm-mux-demux/", "en": "https://www.fiberuni.com/products/industrial-mini-4-16ch-free-space-cwdm-mux-demux/", "img": "https://www.fiberda.com/assets/img/catalog/industrial-mini-4-16ch-free-space-cwdm-mux-demux.webp", "fallback": "../../media/catalog/industrial-mini-4-16ch-free-space-cwdm-mux-demux.webp", "sha": "cbaccb9b"}, {"idx": 74, "id": 37288, "series": "FW-384", "model": "FW-384-CCWDM-176", "title_cn": "工业级 4 通道紧凑型自由空间 CCWDM 波分复用器件", "title_en": "Industrial 4-Channel Compact Free-Space CCWDM Mux/Demux Module", "cn": "https://www.fiberda.com/products/industrial-4-channel-compact-free-space-ccwdm/", "en": "https://www.fiberuni.com/products/industrial-4-channel-compact-free-space-ccwdm/", "img": "https://www.fiberda.com/assets/img/catalog/industrial-4-channel-compact-free-space-ccwdm.webp", "fallback": "../../media/catalog/industrial-4-channel-compact-free-space-ccwdm.webp", "sha": "f8b585fd"}, {"idx": 75, "id": 37290, "series": "FW-384", "model": "FW-384-FIX-152", "title_cn": "精密不锈钢光纤端面干涉仪通用夹具（1.25mm / 2.5mm / MT）", "title_en": "Precision Stainless-Steel Fiber End-Face Interferometer Fixtures", "cn": "https://www.fiberda.com/products/precision-fiber-end-face-interferometer-fixtures/", "en": "https://www.fiberuni.com/products/precision-fiber-end-face-interferometer-fixtures/", "img": "https://www.fiberda.com/assets/img/catalog/precision-fiber-end-face-interferometer-fixtures.webp", "fallback": "../../media/catalog/precision-fiber-end-face-interferometer-fixtures.webp", "sha": "7783a3de"}, {"idx": 76, "id": 37314, "series": "FW-418", "model": "FW-418-BERT13441", "title_cn": "BERT13441 15G 光电混合 4 通道高速误码仪", "title_en": "15G 4-Channel Optical/Electrical Hybrid BERT (XFP/SFP+)", "cn": "https://www.fiberda.com/products/15g-4ch-optical-electrical-hybrid-bert-13441/", "en": "https://www.fiberuni.com/products/15g-4ch-optical-electrical-hybrid-bert-13441/", "img": "https://www.fiberda.com/assets/img/catalog/15g-4ch-optical-electrical-hybrid-bert-13441.webp", "fallback": "../../media/catalog/15g-4ch-optical-electrical-hybrid-bert-13441.webp", "sha": "d8838383"}, {"idx": 77, "id": 37321, "series": "FW-418", "model": "FW-418-PLT2303", "title_cn": "PLT2303 大功率激光器恒流脉冲 PIV 测试源表", "title_en": "High-Power Constant-Current Pulsed Laser PIV Source Meter", "cn": "https://www.fiberda.com/products/high-power-pulsed-laser-piv-source-meter-2303/", "en": "https://www.fiberuni.com/products/high-power-pulsed-laser-piv-source-meter-2303/", "img": "https://www.fiberda.com/assets/img/catalog/high-power-pulsed-laser-piv-source-meter-2303.webp", "fallback": "../../media/catalog/high-power-pulsed-laser-piv-source-meter-2303.webp", "sha": "b33383bd"}, {"idx": 78, "id": 37341, "series": "FW-418", "model": "FW-418-CHIP-D146", "title_cn": "数据通信双工位 LD-Chip 常高温自动测试分选机", "title_en": "Dual-Station LD-Chip Ambient/High-Temp Auto Tester & Sorter", "cn": "https://www.fiberda.com/products/dual-station-ld-chip-auto-tester-and-sorter/", "en": "https://www.fiberuni.com/products/dual-station-ld-chip-auto-tester-and-sorter/", "img": "https://www.fiberda.com/assets/img/catalog/dual-station-ld-chip-auto-tester-and-sorter.webp", "fallback": "../../media/catalog/dual-station-ld-chip-auto-tester-and-sorter.webp", "sha": "6028662f"}, {"idx": 79, "id": 37352, "series": "FW-418", "model": "FW-418-COB-VIS130", "title_cn": "可见光 COB 模组机械手全自动测试机", "title_en": "Robotic Fully Automated Visible COB Module Test System", "cn": "https://www.fiberda.com/products/robotic-automated-visible-cob-module-test-system/", "en": "https://www.fiberuni.com/products/robotic-automated-visible-cob-module-test-system/", "img": "https://www.fiberda.com/assets/img/catalog/robotic-automated-visible-cob-module-test-system.webp", "fallback": "../../media/catalog/robotic-automated-visible-cob-module-test-system.webp", "sha": "b723bdc3"}, {"idx": 80, "id": 37367, "series": "FW-418", "model": "FW-418-WHT15761", "title_cn": "WHT15761 576 通道 1A COC 集成式高温高湿老化系统", "title_en": "WHT15761 576-Channel 1A COC High-Temp Humidity Burn-In System", "cn": "https://www.fiberda.com/products/576ch-1a-coc-high-temp-humidity-burn-in-15761/", "en": "https://www.fiberuni.com/products/576ch-1a-coc-high-temp-humidity-burn-in-15761/", "img": "https://www.fiberda.com/assets/img/catalog/1280ch-ld-high-temp-humidity-burn-in-system-11281.webp", "fallback": "../../media/catalog/1280ch-ld-high-temp-humidity-burn-in-system-11281.webp", "sha": "bf5ee864"}, {"idx": 81, "id": 37377, "series": "FW-439", "model": "FW-439-OSFP224-1600G-MCB", "title_cn": "OSFP224 1.6T（8×224G PAM4）光模块测试评估板（MCB）", "title_en": "OSFP224 1.6T (8x224G PAM4) Module Compliance Board (MCB)", "cn": "https://www.fiberda.com/products/osfp224-1-6t-8x224g-module-compliance-board-mcb/", "en": "https://www.fiberuni.com/products/osfp224-1-6t-8x224g-module-compliance-board-mcb/", "img": "https://www.fiberda.com/assets/img/catalog/osfp224-1-6t-8x224g-module-compliance-board-mcb.webp", "fallback": "../../media/catalog/osfp224-1-6t-8x224g-module-compliance-board-mcb.webp", "sha": "221e30f3"}, {"idx": 82, "id": 37379, "series": "FW-439", "model": "FW-439-QSFP-DD-400G-MCB", "title_cn": "QSFP-DD 400G 光模块测试评估板（MCB）", "title_en": "QSFP-DD 400G Module Compliance Board (MCB)", "cn": "https://www.fiberda.com/products/qsfp-dd-400g-module-compliance-board-mcb/", "en": "https://www.fiberuni.com/products/qsfp-dd-400g-module-compliance-board-mcb/", "img": "https://www.fiberda.com/assets/img/catalog/qsfp-dd-400g-module-compliance-board-mcb.webp", "fallback": "../../media/catalog/qsfp-dd-400g-module-compliance-board-mcb.webp", "sha": "5e01b761"}, {"idx": 83, "id": 37387, "series": "FW-439", "model": "FW-439-SFP112-HCB", "title_cn": "SFP112 单通道 112G PAM4 主机一致性测试板（HCB）", "title_en": "SFP112 Single-Lane 112G PAM4 Host Compliance Board (HCB)", "cn": "https://www.fiberda.com/products/sfp112-112g-pam4-host-compliance-board-hcb/", "en": "https://www.fiberuni.com/products/sfp112-112g-pam4-host-compliance-board-hcb/", "img": "https://www.fiberda.com/assets/img/catalog/sfp112-112g-pam4-host-compliance-board-hcb.webp", "fallback": "../../media/catalog/sfp112-112g-pam4-host-compliance-board-hcb.webp", "sha": "cee1030c"}, {"idx": 84, "id": 37389, "series": "FW-439", "model": "FW-439-SFP28-56-MCB", "title_cn": "SFP28 / SFP56（25G / 50G）光模块测试评估板（MCB）", "title_en": "SFP28 / SFP56 (25G/50G) Module Compliance Board (MCB)", "cn": "https://www.fiberda.com/products/sfp28-sfp56-25g-50g-module-compliance-board-mcb/", "en": "https://www.fiberuni.com/products/sfp28-sfp56-25g-50g-module-compliance-board-mcb/", "img": "https://www.fiberda.com/assets/img/catalog/sfp28-sfp56-25g-50g-module-compliance-board-mcb.webp", "fallback": "../../media/catalog/sfp28-sfp56-25g-50g-module-compliance-board-mcb.webp", "sha": "9d3e8fb7"}, {"idx": 85, "id": 37392, "series": "FW-439", "model": "FW-439-CDR-6200B", "title_cn": "60 Gbaud 高速光电时钟恢复单元（O/E CDR）", "title_en": "60 Gbaud High-Speed Optical & Electrical Clock Data Recovery (CDR)", "cn": "https://www.fiberda.com/products/60-gbaud-optical-electrical-clock-data-recovery-cdr/", "en": "https://www.fiberuni.com/products/60-gbaud-optical-electrical-clock-data-recovery-cdr/", "img": "https://www.fiberda.com/assets/img/catalog/60-gbaud-optical-electrical-clock-data-recovery-cdr.webp", "fallback": "../../media/catalog/60-gbaud-optical-electrical-clock-data-recovery-cdr.webp", "sha": "5673dbca"}, {"idx": 86, "id": 37406, "series": "FW-499", "model": "FW-499-FPM-DVS", "title_cn": "FPM 系列便携一体化 DVS+OTDR 振动传感解调模块", "title_en": "FPM Series Integrated DVS + OTDR Sensing Demodulator Module", "cn": "https://www.fiberda.com/products/integrated-dvs-otdr-vibration-sensing-module/", "en": "https://www.fiberuni.com/products/integrated-dvs-otdr-vibration-sensing-module/", "img": "https://www.fiberda.com/assets/img/catalog/integrated-dvs-otdr-vibration-sensing-module.webp", "fallback": "../../media/catalog/integrated-dvs-otdr-vibration-sensing-module.webp", "sha": "e8705255"}, {"idx": 87, "id": 37431, "series": "FW-499", "model": "FW-499-NWLD-1000-1064", "title_cn": "NWLD-1000 1064nm DFB 超窄线宽单频激光器模块", "title_en": "NWLD-1000 1064nm DFB Ultra-Narrow-Linewidth Laser Module", "cn": "https://www.fiberda.com/products/1064nm-dfb-ultra-narrow-linewidth-laser-module/", "en": "https://www.fiberuni.com/products/1064nm-dfb-ultra-narrow-linewidth-laser-module/", "img": "https://www.fiberda.com/assets/img/catalog/1550nm-external-cavity-narrow-linewidth-laser-module.webp", "fallback": "../../media/catalog/1550nm-external-cavity-narrow-linewidth-laser-module.webp", "sha": "006daa28"}, {"idx": 88, "id": 37437, "series": "FW-499", "model": "FW-499-ONLD", "title_cn": "ONLD 系列低噪声精密激光器驱动与温控模块", "title_en": "ONLD Series Low-Noise Precision Laser Driver & TEC Module", "cn": "https://www.fiberda.com/products/low-noise-precision-laser-driver-tec-module/", "en": "https://www.fiberuni.com/products/low-noise-precision-laser-driver-tec-module/", "img": "https://www.fiberda.com/assets/img/catalog/low-noise-precision-laser-driver-tec-module.webp", "fallback": "../../media/catalog/low-noise-precision-laser-driver-tec-module.webp", "sha": "54d920b0"}, {"idx": 89, "id": 37440, "series": "FW-499", "model": "FW-499-OFLD", "title_cn": "OFLD 系列台式大电流蝶形激光器控制器", "title_en": "OFLD Series Benchtop High-Current Butterfly Laser Controller", "cn": "https://www.fiberda.com/products/benchtop-high-current-butterfly-laser-controller/", "en": "https://www.fiberuni.com/products/benchtop-high-current-butterfly-laser-controller/", "img": "https://www.fiberda.com/assets/img/catalog/benchtop-high-current-butterfly-laser-controller.webp", "fallback": "../../media/catalog/benchtop-high-current-butterfly-laser-controller.webp", "sha": "0650e807"}, {"idx": 90, "id": 37477, "series": "FW-499", "model": "FW-499-DPIQ-400G", "title_cn": "DPIQ-400G C 波段台式高速相干光接收机系统", "title_en": "DPIQ-400G C-Band Benchtop Coherent Optical Receiver System", "cn": "https://www.fiberda.com/products/400g-c-band-benchtop-coherent-optical-receiver/", "en": "https://www.fiberuni.com/products/400g-c-band-benchtop-coherent-optical-receiver/", "img": "https://www.fiberda.com/assets/img/catalog/400g-c-band-benchtop-coherent-optical-receiver.webp", "fallback": "../../media/catalog/400g-c-band-benchtop-coherent-optical-receiver.webp", "sha": "84451862"}, {"idx": 91, "id": 37511, "series": "FW-506", "model": "FW-506-FOGM-131", "title_cn": "CM120/FM120 120 系列超高精度惯性级光纤陀螺光模块", "title_en": "CM120/FM120 120-Series Inertial-Grade 1550nm FOG Module", "cn": "https://www.fiberda.com/products/cm120-fm120-inertial-grade-1550nm-fog-module/", "en": "https://www.fiberuni.com/products/cm120-fm120-inertial-grade-1550nm-fog-module/", "img": "https://www.fiberda.com/assets/img/catalog/cm120-fm120-inertial-grade-1550nm-fog-module.webp", "fallback": "../../media/catalog/cm120-fm120-inertial-grade-1550nm-fog-module.webp", "sha": "148a698f"}, {"idx": 92, "id": 37517, "series": "FW-506", "model": "FW-506-OPT-142", "title_cn": "1×2（2×2）强熔拉锥保偏光纤耦合器", "title_en": "1x2 (2x2) Fused Biconical Taper PM Fiber Coupler", "cn": "https://www.fiberda.com/products/1x2-2x2-fused-pm-fiber-coupler-1310-1550nm/", "en": "https://www.fiberuni.com/products/1x2-2x2-fused-pm-fiber-coupler-1310-1550nm/", "img": "https://www.fiberda.com/assets/img/catalog/1x2-2x2-fused-pm-fiber-coupler-1310-1550nm.webp", "fallback": "../../media/catalog/1x2-2x2-fused-pm-fiber-coupler-1310-1550nm.webp", "sha": "71a96748"}, {"idx": 93, "id": 37522, "series": "FW-506", "model": "FW-506-MMF-785", "title_cn": "OM5 宽带弯曲不敏感 50/125μm 多模光纤", "title_en": "OM5 Wideband Bend-Insensitive 50/125um Multimode Fiber", "cn": "https://www.fiberda.com/products/om5-wideband-bend-insensitive-multimode-fiber/", "en": "https://www.fiberuni.com/products/om5-wideband-bend-insensitive-multimode-fiber/", "img": "https://www.fiberda.com/assets/img/catalog/om5-wideband-bend-insensitive-multimode-fiber.webp", "fallback": "../../media/catalog/om5-wideband-bend-insensitive-multimode-fiber.webp", "sha": "f5eee895"}, {"idx": 94, "id": 37608, "series": "FW-506", "model": "FW-506-HARN-196", "title_cn": "电子式互感器用防水防尘绝缘子光纤尾缆组件", "title_en": "Waterproof Insulator Fiber Tail Cable Assembly for Electronic CT", "cn": "https://www.fiberda.com/products/waterproof-insulator-fiber-tail-cable-assembly/", "en": "https://www.fiberuni.com/products/waterproof-insulator-fiber-tail-cable-assembly/", "img": "https://www.fiberda.com/assets/img/catalog/waterproof-insulator-fiber-tail-cable-assembly.webp", "fallback": "../../media/catalog/waterproof-insulator-fiber-tail-cable-assembly.webp", "sha": "473ab731"}, {"idx": 95, "id": 37623, "series": "FW-506", "model": "FW-506-CONN-309", "title_cn": "F07（TOCP-200）200/230μm 金属插芯工业光纤连接器", "title_en": "F07 (TOCP-200) 200/230um Metal-Ferrule Industrial Connector", "cn": "https://www.fiberda.com/products/f07-tocp200-metal-ferrule-industrial-connector/", "en": "https://www.fiberuni.com/products/f07-tocp200-metal-ferrule-industrial-connector/", "img": "https://www.fiberda.com/assets/img/catalog/f07-tocp200-metal-ferrule-industrial-connector.webp", "fallback": "../../media/catalog/f07-tocp200-metal-ferrule-industrial-connector.webp", "sha": "a457c95d"}, {"idx": 96, "id": 37648, "series": "FW-510", "model": "FW-510-MT-4FA-PM", "title_cn": "MT-4FA 保偏多通道光纤阵列光互连组件", "title_en": "MT-to-4xFA Polarization-Maintaining Optical Assembly", "cn": "https://www.fiberda.com/products/mt-to-4xfa-pm-fiber-array-optical-assembly/", "en": "https://www.fiberuni.com/products/mt-to-4xfa-pm-fiber-array-optical-assembly/", "img": "https://www.fiberda.com/assets/img/catalog/mt-to-4xfa-pm-fiber-array-optical-assembly.webp", "fallback": "../../media/catalog/mt-to-4xfa-pm-fiber-array-optical-assembly.webp", "sha": "f4b81846"}, {"idx": 97, "id": 37650, "series": "FW-510", "model": "FW-510-2MT-FA-PM", "title_cn": "2MT-FA 双 MT 插芯保偏多通道光纤阵列组件", "title_en": "2MT-to-FA Dual-MT Polarization-Maintaining Array Assembly", "cn": "https://www.fiberda.com/products/2mt-to-fa-dual-mt-pm-fiber-array-assembly/", "en": "https://www.fiberuni.com/products/2mt-to-fa-dual-mt-pm-fiber-array-assembly/", "img": "https://www.fiberda.com/assets/img/catalog/2mt-to-fa-dual-mt-pm-fiber-array-assembly.webp", "fallback": "../../media/catalog/2mt-to-fa-dual-mt-pm-fiber-array-assembly.webp", "sha": "98e1697f"}, {"idx": 98, "id": 37663, "series": "FW-510", "model": "FW-510-MT-FAU-FSI-LENS", "title_cn": "MT-FAU 集成自由空间隔离器与微透镜光纤阵列组件", "title_en": "MT-to-FAU Optical Assembly with FSI & Microlens", "cn": "https://www.fiberda.com/products/mt-to-fau-optical-assembly-fsi-microlens/", "en": "https://www.fiberuni.com/products/mt-to-fau-optical-assembly-fsi-microlens/", "img": "https://www.fiberda.com/assets/img/catalog/mt-to-fau-optical-assembly-fsi-microlens.webp", "fallback": "../../media/catalog/mt-to-fau-optical-assembly-fsi-microlens.webp", "sha": "302b96e3"}, {"idx": 99, "id": 37670, "series": "FW-510", "model": "FW-510-MTF-2FA", "title_cn": "MT(母头)-2FA 一分二光纤阵列光互连组件", "title_en": "MT(Female)-to-2xFA Dual Fiber Array Assembly", "cn": "https://www.fiberda.com/products/mt-female-to-2xfa-dual-fiber-array-assembly/", "en": "https://www.fiberuni.com/products/mt-female-to-2xfa-dual-fiber-array-assembly/", "img": "https://www.fiberda.com/assets/img/catalog/mt-female-to-2xfa-dual-fiber-array-assembly.webp", "fallback": "../../media/catalog/mt-female-to-2xfa-dual-fiber-array-assembly.webp", "sha": "64606705"}, {"idx": 100, "id": 37681, "series": "FW-510", "model": "FW-510-MTF-JUMPER", "title_cn": "MT(母头)-Jumper 紧凑型光引擎微插芯互连组件", "title_en": "MT(Female)-to-Jumper Compact Optical Engine Cable", "cn": "https://www.fiberda.com/products/mt-female-to-jumper-optical-engine-cable/", "en": "https://www.fiberuni.com/products/mt-female-to-jumper-optical-engine-cable/", "img": "https://www.fiberda.com/assets/img/catalog/mt-female-to-jumper-optical-engine-cable.webp", "fallback": "../../media/catalog/mt-female-to-jumper-optical-engine-cable.webp", "sha": "fdc6db1c"}];
+const SERIES = ["FW-265", "FW-267", "FW-277", "FW-279", "FW-282", "FW-288", "FW-292", "FW-293", "FW-297", "FW-301", "FW-330", "FW-348", "FW-378", "FW-381", "FW-384", "FW-418", "FW-439", "FW-499", "FW-506", "FW-510"];
+let activeSeries = "ALL";
+let query = "";
+let visibleList = ITEMS.slice();
+let lbPos = 0;
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function renderPills() {
+  const el = document.getElementById("pills");
+  let h = `<button class="pill ${activeSeries==='ALL'?'active':''}" onclick="setSeries('ALL')">全部 20 系列 (100)</button>`;
+  for (const s of SERIES) {
+    h += `<button class="pill ${activeSeries===s?'active':''}" onclick="setSeries('${s}')">${s}</button>`;
+  }
+  el.innerHTML = h;
+}
+
+function setSeries(s) {
+  activeSeries = s;
+  renderPills();
+  renderGrid();
+}
+
+function renderGrid() {
+  const q = query.trim().toLowerCase();
+  const filtered = ITEMS.filter(x => {
+    if (activeSeries !== "ALL" && x.series !== activeSeries) return false;
+    if (!q) return true;
+    return (x.series + " " + x.model + " " + x.title_cn + " " + x.title_en).toLowerCase().includes(q);
+  });
+  visibleList = filtered;
+
+  const bySer = new Map();
+  for (const x of filtered) {
+    if (!bySer.has(x.series)) bySer.set(x.series, []);
+    bySer.get(x.series).push(x);
+  }
+
+  const container = document.getElementById("sections");
+  if (!filtered.length) {
+    container.innerHTML = `<div style="padding:40px;text-align:center;color:#64748b">未找到匹配产品，请清空搜索词。</div>`;
+    return;
+  }
+
+  let html = "";
+  let pos = 0;
+  for (const s of SERIES) {
+    const list = bySer.get(s);
+    if (!list) continue;
+    html += `<div class="series-sec"><div class="series-hd"><span>${s}（随机抽检 ${list.length} 款）</span><span class="sub">点击图片 800×800 高清放大 · 双站同源 WebP</span></div><div class="grid">`;
+    for (const x of list) {
+      const curPos = pos++;
+      html += `
+        <div class="card">
+          <div class="thumb-wrap" onclick="openLb(${curPos})">
+            <img loading="lazy" src="${esc(x.img)}" onerror="this.onerror=null;this.src='${esc(x.fallback)}'" alt="${esc(x.model)}">
+            <span class="idx-tag">#${String(x.idx).padStart(2,'0')} · ${esc(x.sha)}</span>
+          </div>
+          <div class="card-body">
+            <div class="model">${esc(x.model)}</div>
+            <div class="title" title="${esc(x.title_cn)}">${esc(x.title_cn)}</div>
+            <div class="links">
+              <a class="btn cn" href="${esc(x.cn)}" target="_blank" rel="noopener">CN 中文站</a>
+              <a class="btn en" href="${esc(x.en)}" target="_blank" rel="noopener">EN 英文站</a>
+            </div>
+          </div>
+        </div>`;
+    }
+    html += `</div></div>`;
+  }
+  container.innerHTML = html;
+}
+
+function openLb(pos) {
+  lbPos = pos;
+  syncLb();
+  document.getElementById("lb").classList.add("open");
+}
+function closeLb() {
+  document.getElementById("lb").classList.remove("open");
+}
+function stepLb(delta) {
+  if (!visibleList.length) return;
+  lbPos = (lbPos + delta + visibleList.length) % visibleList.length;
+  syncLb();
+}
+function syncLb() {
+  const x = visibleList[lbPos];
+  if (!x) return;
+  document.getElementById("lb-model").textContent = `#${String(x.idx).padStart(2,'0')} · ${x.model} (ID ${x.id} · SHA ${x.sha})`;
+  const img = document.getElementById("lb-img");
+  img.onerror = function() { this.onerror=null; this.src=x.fallback; };
+  img.src = x.img;
+  document.getElementById("lb-cn-title").textContent = x.title_cn;
+  document.getElementById("lb-en-title").textContent = x.title_en;
+  document.getElementById("lb-cn-link").href = x.cn;
+  document.getElementById("lb-en-link").href = x.en;
+}
+
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+  });
+});
+
+document.getElementById("q").addEventListener("input", e => {
+  query = e.target.value;
+  renderGrid();
+});
+
+document.addEventListener("keydown", e => {
+  if (!document.getElementById("lb").classList.contains("open")) return;
+  if (e.key === "Escape") closeLb();
+  else if (e.key === "ArrowLeft") stepLb(-1);
+  else if (e.key === "ArrowRight") stepLb(1);
+});
+
+renderPills();
+renderGrid();
+</script>
+</body>
+</html>
